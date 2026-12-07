@@ -9,6 +9,23 @@ import java.sql.SQLException;
 import java.sql.Statement;
 
 public class login extends JFrame implements ActionListener  {
+	private static String dbPassword;
+
+	private static String getDbPassword() {
+		if (dbPassword == null) {
+			dbPassword = System.getenv("DB_PASSWORD");
+			if (dbPassword == null || dbPassword.isEmpty()) {
+				dbPassword = javax.swing.JOptionPane.showInputDialog(
+						null, "MySQL password for user 'root':");
+			}
+			if (dbPassword == null) {
+				dbPassword = "";
+			}
+		}
+		return dbPassword;
+	}
+
+
 	JFrame f;
 	JLabel name,password;
 	JTextField namet,passwordt;
@@ -51,7 +68,7 @@ public class login extends JFrame implements ActionListener  {
 				String msg = " " + uname;
 				msg += "\n";
 				try {
-					Connection con= DriverManager.getConnection("jdbc:mysql://localhost:3306/registration", "root", "Rohini@341999");
+					Connection con= DriverManager.getConnection("jdbc:mysql://localhost:3306/registration", "root", getDbPassword());
 					PreparedStatement pt = con.prepareStatement("select username,password from account where username = ? and password = ?");
 					pt.setString(1, uname);
 					pt.setString(2, pwd);

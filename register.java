@@ -8,6 +8,23 @@ import java.sql.SQLException;
 import java.sql.Statement;
 
 public class register extends JFrame implements ActionListener {
+	private static String dbPassword;
+
+	private static String getDbPassword() {
+		if (dbPassword == null) {
+			dbPassword = System.getenv("DB_PASSWORD");
+			if (dbPassword == null || dbPassword.isEmpty()) {
+				dbPassword = javax.swing.JOptionPane.showInputDialog(
+						null, "MySQL password for user 'root':");
+			}
+			if (dbPassword == null) {
+				dbPassword = "";
+			}
+		}
+		return dbPassword;
+	}
+
+
 	
 			JFrame f;
 			JLabel lbl1 ,firstname,lastname,email,username,password,mobileno;
@@ -76,7 +93,7 @@ public class register extends JFrame implements ActionListener {
 					JOptionPane.showMessageDialog(btn,"Enter valid mobile no");	
 					}
 					try {
-						Connection con= DriverManager.getConnection("jdbc:mysql://localhost:3306/registration", "root", "Rohini@341999");
+						Connection con= DriverManager.getConnection("jdbc:mysql://localhost:3306/registration", "root", getDbPassword());
 						String q = "insert into account values('"+fname+"','"+lname+"','"+uname+"','"+emailid+"','"+pwd+"','"+mobile+"')";
 						Statement st = con.createStatement();
 						int x = st.executeUpdate(q);

@@ -63,9 +63,11 @@ java login
 
 ## Security note
 
-The original code stores plain-text passwords and a hardcoded database credential. This
-is not suitable for real use; use password hashing and environment-based secrets if you
-revive it.
+The original code stored plain-text passwords in the database and a hardcoded MySQL
+credential. The credential now comes from the `DB_PASSWORD` environment variable (or a
+prompt dialog if unset), so nothing is baked into the source; the old password remains
+in git history and should be rotated. Plain-text password storage is still not suitable
+for real use — hash passwords if you revive this project.
 
 ## Author
 
